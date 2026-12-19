@@ -1,13 +1,12 @@
 import Foundation
 import SQLite3
 
-/// A chat in P3 Code or T3 Code, found by the session id its agent reports to the hooks, as a
-/// link that opens that chat. Both keep their threads in `statev2.sqlite` and open
+/// A chat in T3 Code, found by the session id its agent reports to the hooks, as a
+/// link that opens that chat. T3 Code keeps its threads in `statev2.sqlite` and opens
 /// `t3code://threads/<environment>/<thread>`.
 public enum CodeThreadLink {
-    /// The app's data folder, by the app's name; nil for apps that aren't P3 or T3 Code.
+    /// The app's data folder, by the app's name; nil for apps that aren't T3 Code.
     public static func dataFolder(forApp name: String, home: URL = FileManager.default.homeDirectoryForCurrentUser) -> URL? {
-        if name.hasPrefix("P3 Code") { return home.appendingPathComponent(".p3code/userdata", isDirectory: true) }
         if name.hasPrefix("T3 Code") { return home.appendingPathComponent(".t3/userdata", isDirectory: true) }
         return nil
     }

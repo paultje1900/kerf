@@ -185,7 +185,7 @@ public enum ProjectName {
             url = parent
         }
         // Scratch and temp folders say nothing.
-        if directory.contains("/.t3/") || directory.contains("/.p3code/") || directory.hasPrefix("/tmp") || directory.hasPrefix("/private/") { return nil }
+        if directory.contains("/.t3/") || directory.hasPrefix("/tmp") || directory.hasPrefix("/private/") { return nil }
         return URL(fileURLWithPath: directory).lastPathComponent
     }
 }

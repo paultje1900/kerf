@@ -33,7 +33,7 @@ final class AgentCenter {
         var needsInput = false
         /// Found running without a hook having said so; the next hook event takes over.
         var foundByScan = false
-        /// The agent's own session id, for finding its chat in P3 or T3 Code.
+        /// The agent's own session id, for finding its chat in T3 Code.
         var nativeID: String?
         /// The turn ended on an API error (`rate_limit`, `overloaded`, …) instead of finishing.
         var failure: String?
@@ -487,7 +487,7 @@ final class AgentCenter {
         return URL(fileURLWithPath: path).resolvingSymlinksInPath().path == URL(fileURLWithPath: other).resolvingSymlinksInPath().path
     }
 
-    /// The thread's own place: in P3 or T3 Code the chat itself, else its terminal tab, its Claude
+    /// The thread's own place: in T3 Code the chat itself, else its terminal tab, its Claude
     /// desktop session or its editor window, else just the app it runs in.
     func open(_ session: Session) {
         markRead(session.id)

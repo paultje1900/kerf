@@ -248,7 +248,6 @@ struct AgentDetailsTests {
         try "gitdir: \(repo.path)/.git/worktrees/fix\n".write(to: worktree.appendingPathComponent(".git"), atomically: true, encoding: .utf8)
         #expect(ProjectName.of(worktree.path) == "atlas")
         #expect(ProjectName.of("/Users/me/.t3/scratch/2026-10-31-x") == nil)
-        #expect(ProjectName.of("/Users/me/.p3code/scratch/2026-11-01-x") == nil)
     }
 }
 
@@ -312,8 +311,8 @@ struct RunningThreadTests {
     private func lines(_ entries: String...) -> Data { Data(entries.joined(separator: "\n").utf8) }
 
     @Test func namesTheProjectFolderLikeClaudeCode() {
-        #expect(ClaudeTranscript.folderName(for: "/Users/me/.p3code/scratch/2026-11-01-kerf-6944a0e5")
-            == "-Users-me--p3code-scratch-2026-11-01-kerf-6944a0e5")
+        #expect(ClaudeTranscript.folderName(for: "/Users/me/.t3/scratch/2026-11-01-kerf-6944a0e5")
+            == "-Users-me--t3-scratch-2026-11-01-kerf-6944a0e5")
     }
 
     @Test func readsTheSessionFromTheArguments() {
@@ -349,7 +348,7 @@ struct CodeThreadLinkTests {
     @Test func findsTheChatForASession() throws {
         let home = FileManager.default.temporaryDirectory.appendingPathComponent("kerf-link-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: home) }
-        let folder = home.appendingPathComponent(".p3code/userdata")
+        let folder = home.appendingPathComponent(".t3/userdata")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         try "488cda2c-env\n".write(to: folder.appendingPathComponent("environment-id"), atomically: true, encoding: .utf8)
         let database = folder.appendingPathComponent("statev2.sqlite").path
@@ -365,9 +364,9 @@ struct CodeThreadLinkTests {
         process.arguments = [database, sql]
         try process.run()
         process.waitUntilExit()
-        let link = CodeThreadLink.url(hostPath: "/Applications/P3 Code.app", sessionID: "e07d33e8-session", home: home)
+        let link = CodeThreadLink.url(hostPath: "/Applications/T3 Code.app", sessionID: "e07d33e8-session", home: home)
         #expect(link?.absoluteString == "t3code://threads/488cda2c-env/0bd1bcee-thread")
-        #expect(CodeThreadLink.url(hostPath: "/Applications/P3 Code.app", sessionID: "unknown", home: home) == nil)
+        #expect(CodeThreadLink.url(hostPath: "/Applications/T3 Code.app", sessionID: "unknown", home: home) == nil)
         #expect(CodeThreadLink.url(hostPath: "/System/Applications/Utilities/Terminal.app", sessionID: "e07d33e8-session", home: home) == nil)
     }
 }
